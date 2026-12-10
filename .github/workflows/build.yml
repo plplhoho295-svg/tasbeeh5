@@ -1,0 +1,19 @@
+name: Build firmware
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tasbeeh-firmware
+          path: |
+            .pio/build/t-hmi/tasbeeh-merged.bin
+            .pio/build/t-hmi/firmware.bin
+          if-no-files-found: error
